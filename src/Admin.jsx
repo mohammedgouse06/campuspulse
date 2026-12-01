@@ -3,6 +3,7 @@ import { collection, doc, onSnapshot, updateDoc } from "firebase/firestore";
 import { db } from "./firebase";
 
 const statuses = ["pending", "in progress", "resolved"];
+const priorities = ["low", "medium", "high"];
 
 function Admin() {
   const [complaints, setComplaints] = useState([]);
@@ -14,8 +15,8 @@ function Admin() {
     return unsubscribe;
   }, []);
 
-  const changeStatus = (id, status) => {
-    updateDoc(doc(db, "complaints", id), { status });
+  const changeField = (id, field, value) => {
+    updateDoc(doc(db, "complaints", id), { [field]: value });
   };
 
   return (
@@ -34,15 +35,26 @@ function Admin() {
               {c.location} · {c.category} · {c.reporterEmail}
             </p>
             <p className="text-sm mt-1">{c.description}</p>
-            <select
-              value={c.status}
-              onChange={(e) => changeStatus(c.id, e.target.value)}
-              className="border rounded-lg px-3 py-1 mt-2"
-            >
-              {statuses.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
+            <div className="flex gap-3 mt-3">
+              <select
+                value={c.status}
+                onChange={(e) => changeField(c.id, "status", e.target.value)}
+                className="border rounded-lg px-3 py-1"
+              >
+                {statuses.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+              <select
+                value={c.priority}
+                onChange={(e) => changeField(c.id, "priority", e.target.value)}
+                className="border rounded-lg px-3 py-1"
+              >
+                {priorities.map((p) => (
+                  <option key={p}>{p}</option>
+                ))}
+              </select>
+            </div>
           </li>
         ))}
       </ul>
