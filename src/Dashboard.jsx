@@ -1,5 +1,7 @@
 import { signOut } from "firebase/auth";
 import { auth } from "./firebase";
+import ComplaintForm from "./ComplaintForm";
+import ComplaintList from "./ComplaintList";
 
 function Dashboard({ user }) {
   return (
@@ -15,6 +17,13 @@ function Dashboard({ user }) {
         >
           Logout
         </button>
+      </div>
+
+      <div className="max-w-2xl mx-auto mt-6">
+        <ComplaintForm user={user} />
+      </div>
+      <div className="max-w-2xl mx-auto mt-6">
+          <ComplaintList user={user} />
       </div>
     </div>
   );
