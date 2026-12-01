@@ -2,8 +2,12 @@ import { signOut } from "firebase/auth";
 import { auth } from "./firebase";
 import ComplaintForm from "./ComplaintForm";
 import ComplaintList from "./ComplaintList";
+import Admin from "./Admin";
 
+const ADMIN_EMAILS = ["error404057@gmail.com"];
 function Dashboard({ user }) {
+  const isAdmin = ADMIN_EMAILS.includes(user.email);
+
   return (
     <div className="min-h-screen bg-blue-50 p-8">
       <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-md p-6">
@@ -23,8 +27,13 @@ function Dashboard({ user }) {
         <ComplaintForm user={user} />
       </div>
       <div className="max-w-2xl mx-auto mt-6">
-          <ComplaintList user={user} />
+        <ComplaintList user={user} />
       </div>
+      {isAdmin && (
+        <div className="max-w-2xl mx-auto mt-6">
+          <Admin />
+        </div>
+      )}
     </div>
   );
 }
