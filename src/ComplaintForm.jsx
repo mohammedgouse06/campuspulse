@@ -76,8 +76,11 @@ function ComplaintForm({ user }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-md p-6 flex flex-col gap-4">
-      <h2 className="text-xl font-bold text-blue-700">Report an issue</h2>
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 flex flex-col gap-4"
+    >
+      <h2 className="text-xl font-bold text-zinc-900">Report an issue</h2>
 
       <input
         type="text"
@@ -127,7 +130,7 @@ function ComplaintForm({ user }) {
 
       <button
         type="submit"
-        className="bg-blue-600 text-white rounded-lg py-2 font-semibold hover:bg-blue-700"
+        className="bg-gradient-to-r from-black to-zinc-800 text-white rounded-lg py-2.5 font-semibold hover:opacity-90 transition"
       >
         {duplicateCount > 0 ? "Submit anyway" : "Submit complaint"}
       </button>
