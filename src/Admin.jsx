@@ -22,6 +22,16 @@ function Admin() {
   const countFor = (status) =>
     complaints.filter((c) => c.status === status).length;
 
+  // Sort: pending first, then in progress, then resolved.
+  // Inside each group, newest complaints come first.
+  const sortedComplaints = [...complaints].sort((a, b) => {
+    const orderDiff = statuses.indexOf(a.status) - statuses.indexOf(b.status);
+    if (orderDiff !== 0) return orderDiff;
+    const timeA = a.createdAt ? a.createdAt.toMillis() : 0;
+    const timeB = b.createdAt ? b.createdAt.toMillis() : 0;
+    return timeB - timeA;
+  });
+
   return (
     <div className="bg-white rounded-xl shadow-md p-6">
       <h2 className="text-xl font-bold text-blue-700 mb-4">
@@ -51,7 +61,7 @@ function Admin() {
         <p className="text-gray-500">No complaints yet.</p>
       )}
       <ul className="flex flex-col gap-3">
-        {complaints.map((c) => (
+        {sortedComplaints.map((c) => (
           <li key={c.id} className="border rounded-lg p-4">
             <p className="font-semibold">{c.title}</p>
             <p className="text-sm text-gray-600">
