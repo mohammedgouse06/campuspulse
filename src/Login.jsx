@@ -23,10 +23,10 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-zinc-100 px-4">
-      <div className="bg-zinc-900 text-white rounded-2xl shadow-2xl border border-zinc-800 p-8 w-full max-w-sm">
-        <h1 className="text-3xl font-bold text-center mb-1">CampusPulse</h1>
-        <p className="text-center text-zinc-400 text-sm mb-6">
+    <div className="min-h-screen flex items-center justify-center bg-base px-4">
+      <div className="bg-panel rounded-2xl shadow-2xl border border-neon/20 p-8 w-full max-w-sm">
+        <h1 className="text-3xl font-bold text-center text-neon mb-1">CampusPulse</h1>
+        <p className="text-center text-muted text-sm mb-6">
           {isRegister ? "Create your student account" : "Sign in to report issues"}
         </p>
 
@@ -36,7 +36,7 @@ function Login() {
             placeholder="College email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2.5 placeholder-zinc-500 focus:outline-none focus:border-zinc-400"
+            className="bg-base text-ink border border-muted/30 rounded-lg px-3 py-2.5 placeholder:text-muted focus:outline-none focus:border-neon"
             required
           />
           <input
@@ -44,12 +44,12 @@ function Login() {
             placeholder="Password (min 6 characters)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2.5 placeholder-zinc-500 focus:outline-none focus:border-zinc-400"
+            className="bg-base text-ink border border-muted/30 rounded-lg px-3 py-2.5 placeholder:text-muted focus:outline-none focus:border-neon"
             required
           />
           <button
             type="submit"
-            className="bg-gradient-to-r from-black to-zinc-700 border border-zinc-600 text-white rounded-lg py-2.5 font-semibold hover:opacity-90 transition"
+            className="bg-neon text-base font-bold rounded-lg py-2.5 hover:opacity-90 transition"
           >
             {isRegister ? "Register" : "Login"}
           </button>
@@ -57,11 +57,11 @@ function Login() {
 
         {error && <p className="text-red-400 text-sm mt-4">{error}</p>}
 
-        <p className="text-sm text-center mt-6 text-zinc-400">
+        <p className="text-sm text-center mt-6 text-muted">
           {isRegister ? "Already have an account?" : "New student?"}{" "}
           <button
             onClick={() => setIsRegister(!isRegister)}
-            className="text-white underline hover:text-zinc-300"
+            className="text-electric underline hover:text-neon"
           >
             {isRegister ? "Login" : "Register"}
           </button>

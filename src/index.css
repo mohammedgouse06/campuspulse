@@ -1,1 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-base: #080B12;
+  --color-panel: #111827;
+  --color-neon: #00E5FF;
+  --color-electric: #2563EB;
+  --color-ink: #F8FAFC;
+  --color-muted: #94A3B8;
+}
+
+body {
+  @apply bg-base text-ink;
+}

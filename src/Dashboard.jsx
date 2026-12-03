@@ -11,28 +11,28 @@ function Dashboard({ user }) {
   const initial = user.email.charAt(0).toUpperCase();
 
   return (
-    <div className="min-h-screen bg-zinc-100">
-      <header className="bg-gradient-to-r from-black to-zinc-800 text-white shadow-lg">
+    <div className="min-h-screen bg-base">
+      <header className="bg-panel border-b border-neon/20 shadow-lg">
         <div className="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-full bg-neon text-base flex items-center justify-center font-bold">
               {initial}
             </div>
             <div>
-              <h1 className="text-xl font-bold">CampusPulse</h1>
-              <p className="text-sm text-zinc-300">{user.email}</p>
+              <h1 className="text-xl font-bold text-neon">CampusPulse</h1>
+              <p className="text-sm text-muted">{user.email}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             {isAdmin && (
-              <span className="text-xs bg-yellow-300 text-yellow-900 px-3 py-1 rounded-full font-semibold">
+              <span className="text-xs bg-neon/15 text-neon border border-neon/40 px-3 py-1 rounded-full font-semibold">
                 ADMIN
               </span>
             )}
             <button
               onClick={() => signOut(auth)}
-              className="bg-white/20 hover:bg-white/30 rounded-lg px-4 py-2 text-sm font-semibold"
+              className="border border-neon text-neon rounded-lg px-4 py-2 text-sm font-semibold hover:bg-neon hover:text-base transition"
             >
               Logout
             </button>
